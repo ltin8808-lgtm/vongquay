@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() { return signedIn() && request.auth.token.admin == true; }
+
+    match /settings/{docId} {
+      allow read: if signedIn();
+      allow write: if admin() && docId == "wheel";
+    }
+    match /spins/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || admin());
+      // Lượt quay chỉ được tạo bởi Cloud Function bằng Admin SDK.
+      allow write: if false;
+    }
+  }
+}
