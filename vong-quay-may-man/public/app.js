@@ -5,10 +5,13 @@ import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/
 
 // Dán cấu hình Firebase của bạn vào đây (Firebase Console > Project settings > Your apps).
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyAVIhqGn1Yd1KmHct6wrKmzSyzBfqvav_w",
+  authDomain: "vong-1636e.firebaseapp.com",
+  projectId: "vong-1636e",
+  storageBucket: "vong-1636e.firebasestorage.app",
+  messagingSenderId: "963734357740",
+  appId: "1:963734357740:web:67b651fb5bae77cce7c7c9",
+  measurementId: "G-GK8V17T3QC"
 };
 
 const app = initializeApp(firebaseConfig);
