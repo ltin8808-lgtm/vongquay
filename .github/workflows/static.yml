@@ -1,5 +1,5 @@
 
-name: Deploy Lucky Wheel
+name: Deploy website to GitHub Pages
 
 on:
   push:
@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -31,13 +31,8 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: vong-quay-may-man/public
+          path: './vong-quay-may-man/public'
 
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
- 
-          path: '.'
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
